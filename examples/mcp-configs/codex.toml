@@ -1,0 +1,7 @@
+# Codex CLI (~/.codex/config.toml)
+# 需先设置环境变量: export TALEN_API_KEY="你的客户密钥"
+
+[mcp_servers.talen_social]
+command = "node"
+args = ["/ABS/PATH/TO/viral-content-skill/scripts/cli.mjs", "mcp"]
+env_vars = ["TALEN_API_KEY"]

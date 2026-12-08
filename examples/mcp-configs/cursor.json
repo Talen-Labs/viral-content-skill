@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "talen-social": {
+      "url": "https://api.talenlabs.com/api-hub/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_TALEN_API_KEY"
+      }
+    }
+  }
+}

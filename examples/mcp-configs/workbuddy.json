@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "talen-social": {
+      "command": "node",
+      "args": ["/ABS/PATH/TO/viral-content-skill/scripts/cli.mjs", "mcp"],
+      "env": {
+        "TALEN_API_KEY": "YOUR_TALEN_API_KEY"
+      }
+    }
+  }
+}
