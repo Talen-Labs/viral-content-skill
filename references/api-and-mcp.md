@@ -44,7 +44,7 @@ node scripts/cli.mjs inspect post-comments --url "https://www.tiktok.com/@tiktok
 
 ## 3. 配置客户密钥与 MCP
 
-- 获取客户密钥（`TALEN_API_KEY`）：前往 [工具怪 API 客户工作台](https://jjr.youbanghulian.com.cn/api-hub/console/token)
+- 获取客户密钥（`TALEN_API_KEY`）：前往 [工具怪 API 客户工作台](https://api.talenlabs.com/api-hub/console/token)
 - 配置环境变量：
   ```bash
   export TALEN_API_KEY="你的客户密钥"

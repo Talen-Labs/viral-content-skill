@@ -1,6 +1,6 @@
 # Viral Content Skill
 
-[中文文档](README.md) · [Platform & Link Checker](https://api.talenlabs.com/check) · [API Console](https://jjr.youbanghulian.com.cn/api-hub/console/token)
+[中文文档](README.md) · [Platform & Link Checker](https://api.talenlabs.com/check) · [API Console](https://api.talenlabs.com/api-hub/console/token)
 
 An open-source AI Agent Skill for **viral content teardowns, comment mining, creator benchmarking, and cross-border short-video adaptation** across **TikTok, Douyin, Xiaohongshu (RedNote), YouTube, Bilibili, WeChat Channels/Official Accounts, Kuaishou, Weibo, and X**.
 

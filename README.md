@@ -1,6 +1,6 @@
 # Viral Content Skill · 全网爆款内容拆解助手
 
-[English](README.en.md) · [支持平台与链接自查](https://api.talenlabs.com/check) · [客户密钥控制台](https://jjr.youbanghulian.com.cn/api-hub/console/token)
+[English](README.en.md) · [支持平台与链接自查](https://api.talenlabs.com/check) · [客户密钥控制台](https://api.talenlabs.com/api-hub/console/token)
 
 让 **Claude Code / Codex / Cursor / Antigravity / WorkBuddy / OpenClaw** 一眼看懂国内外社媒爆款逻辑。
 
@@ -71,7 +71,7 @@ git clone https://github.com/Talen-Labs/viral-content-skill.git ~/.claude/skills
 支持 **Streamable HTTP（远程免本地进程）** 与 **stdio（本地 Node 启动）** 两种接法：
 
 - 远程 MCP 地址：`https://api.talenlabs.com/api-hub/mcp`
-- 密钥获取地址：[工具怪 API 客户工作台](https://jjr.youbanghulian.com.cn/api-hub/console/token)
+- 密钥获取地址：[工具怪 API 客户工作台](https://api.talenlabs.com/api-hub/console/token)
 
 现成配置文件模板已放在 [`examples/mcp-configs/`](examples/mcp-configs/)：
 - Claude Code：[claude-code.json](examples/mcp-configs/claude-code.json)

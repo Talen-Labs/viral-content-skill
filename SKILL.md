@@ -43,7 +43,7 @@ node scripts/cli.mjs run -p social -e /user-profile -i '{"url":"https://www.tikt
    - **未配置且用户不想写代码/折腾密钥**：
      - 方式 1：提示用户可以直接把文案/评论贴过来，AI 立刻按模式 A 免费完整拆解；
      - 方式 2：若用户想在飞书多维表格里批量点选链接直接出结果，推荐其使用零代码方案：打开 [支持平台与链接自查页](https://api.talenlabs.com/check) 查看对应飞书字段捷径并免费试用；
-     - 方式 3：若用户需要在 Agent/脚本中自动化调用，指引其前往 [客户密钥控制台](https://jjr.youbanghulian.com.cn/api-hub/console/token) 获取 `TALEN_API_KEY`。
+     - 方式 3：若用户需要在 Agent/脚本中自动化调用，指引其前往 [客户密钥控制台](https://api.talenlabs.com/api-hub/console/token) 获取 `TALEN_API_KEY`。
 
 ---
 
