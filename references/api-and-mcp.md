@@ -1,46 +1,53 @@
-# 公开内容的数据接入
+# 公开链接的数据接入
 
-维护者为工具怪 Talen。[官方数据服务](https://api.talenlabs.com/api-hub/)
+本 Skill 通过工具怪 Talen 维护的工具怪 API 读取公开作品和作者主页。[服务主页](https://api.talenlabs.com/api-hub/) · [Agent 接入文档](https://api.talenlabs.com/api-hub/agent)
 
-用户已经给出文案、评论或账号数据时，直接分析即可。需要读取指定公开链接、查看样例或配置自动化时，再查对应章节。
+## 读取指定链接
 
-## 查看两个固定样例
+在 Skill 目录运行以下命令。替换链接即可查询另一条受支持的公开作品。两个例子都是请求指定对象，默认单次最高价为 0 元。
 
-以下命令可匿名运行，最高单价均为 0 元。抖音样例返回固定作品，TikTok 样例返回指定的 `@tiktok` 主页。其他作品和账号的适用范围及价格可用 `inspect` 检查。
+```sh
+node scripts/read-link.mjs 'https://x.com/jack/status/20'
+node scripts/read-link.mjs 'https://www.bilibili.com/video/BV17x411w7KC'
+```
 
-```bash
+| 需要的数据 | 参数 | 输入 |
+| --- | --- | --- |
+| 作品正文、标题、作者或公开互动指标 | `--want detail`（作品默认） | 作品链接、含一条链接的分享文字或 B 站 BV 号 |
+| 作品的评论原文 | `--want comments` | 有可用评论工具的作品链接 |
+| 视频口播或字幕 | `--want transcript` | 有可用字幕或转写工具的视频链接 |
+| 作者资料和来源公开的账号指标 | `--want profile`（主页默认） | 该平台的完整作者主页链接，返回字段依平台而定 |
+
+同一个链接的四种查询各有自己的开放状态和价格。比如 B 站作品详情支持匿名查询，评论使用单独的工具。部分平台需要从完整作品链接里取得作品编号。短链不足以定位时，按提示换成完整网址。
+
+## 查询价格与调用记录
+
+可匿名检索工具目录，再检查指定工具的状态、输入和单价。
+
+```sh
+node scripts/cli.mjs discover -q "评论" -l 3
+node scripts/cli.mjs inspect douyin-comments
+```
+
+对需要鉴权的查询，公开版 CLI 从 `TALEN_API_KEY` 读取平台密钥。遇到鉴权错误时，可在[客户工作台](https://api.talenlabs.com/api-hub/console/token)检查密钥或权限。例如，已有客户密钥且本次获准花费至多 0.05 元时，可以这样读取一条抖音作品的评论。将变量设为实际的完整作品链接。
+
+```sh
+node scripts/read-link.mjs "$DOUYIN_VIDEO_URL" --want comments --max-cny 0.05
+```
+
+单次限价以人民币为单位。报价超出上限时按返回的单价处理，不自动提高。执行结果不确定且需要重试时，保持链接、查询类型与限价相同，通过 `--idempotency-key` 传回原幂等键。CLI 的标准错误将该键标注为「请求编号」。服务返回的 `request_id` 用于追踪请求。若已有 `runId`，可用 `node scripts/cli.mjs status <runId>` 查询原任务。
+
+## MCP 和飞书
+
+- 远程 MCP 使用 Streamable HTTP，地址为 `https://api.talenlabs.com/api-hub/mcp`。客户密钥通过请求头 `Authorization: Bearer <客户 API Key>` 传入。
+- 本地 stdio MCP 以 `node` 启动，参数为 `<仓库绝对路径>/scripts/cli.mjs` 和 `mcp`。将 `TALEN_API_KEY` 传给该进程。[客户端配置示例](../examples/mcp-configs/)
+- 在飞书多维表格中批量处理链接时，可按平台和功能查询对应字段捷径。[支持平台与链接自查](https://api.talenlabs.com/check)
+
+## 接口格式演示
+
+如需对照固定的调用结果，下面的两个接口仅演示固定的抖音作品和 TikTok 的 `@tiktok` 主页。它们均无需密钥，也不代表其他账号或作品已经开放。
+
+```sh
 node scripts/cli.mjs run douyin-demo --inputs '{}' --max-cny 0 --wait
 node scripts/cli.mjs run -p social -e /user-profile -i '{"url":"https://www.tiktok.com/@tiktok"}' --max-cny 0
 ```
-
-## 根据链接选择工具
-
-检索工具目录和查看输入要求都支持匿名调用。
-
-```bash
-node scripts/cli.mjs discover -q "评论" -l 3
-node scripts/cli.mjs inspect post-comments --url "https://www.tiktok.com/@tiktok/video/7339393672959757570"
-```
-
-| 用户需要的数据 | 工具标识 | 输入与范围 |
-|---|---|---|
-| 作品信息与互动数 | `post-detail` | 单条公开作品、笔记或视频链接 |
-| 作品一级评论 | `post-comments` | 公开作品链接，可用 `--order popular` 或 `--order latest` 排序，`--count` 可填 1–50 |
-| 视频号作品评论 | `post-comments-plus` | 微信视频号作品分享链接，最多 50 条 |
-| 博主主页与粉丝数 | `user-profile` | 公开主页链接或可识别作者的作品链接 |
-| 口播文案与字幕 | `short-video-transcript` | 有公开字幕或支持转写的视频链接 |
-
-执行前以 `inspect` 返回的开放状态、参数和价格为准。`run` 支持用 `--max-cny` 限制单次最高金额。同一次调用需要重试时，请保持原参数和限价，并通过 `--idempotency-key` 传入原幂等键，避免重复计费。首次调用未指定幂等键时，CLI 会生成一个，并在标准错误输出的「请求编号」后打印它。服务响应中的 `request_id` 用于追踪请求。若已有 `runId`，可用 `node scripts/cli.mjs status <runId>` 查询进度。
-
-## 在 Agent 或脚本中使用
-
-CLI 从环境变量 `TALEN_API_KEY` 读取客户密钥。需要密钥时可在[客户工作台](https://api.talenlabs.com/api-hub/console/token)获取，并保存在本机环境或客户端的密钥配置中。
-
-- 使用远程 MCP 的客户端选择 Streamable HTTP。服务地址为 `https://api.talenlabs.com/api-hub/mcp`。调用付费工具时，认证头为 `Authorization: Bearer <客户 API Key>`。
-- 使用本地 stdio 的客户端以 `node` 启动进程，参数依次为 `<仓库绝对路径>/scripts/cli.mjs` 和 `mcp`。本地 MCP 连接需要把 `TALEN_API_KEY` 传给该进程。
-
-仓库提供了 [MCP 客户端配置示例](../examples/mcp-configs/)。
-
-## 在飞书多维表格中批量处理
-
-用户在飞书表格中批量处理链接时，可以在[字段捷径自查页](https://api.talenlabs.com/check)按平台和功能查找对应捷径。该页说明支持的链接格式，并展示表格中的结果。

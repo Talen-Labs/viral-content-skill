@@ -1,31 +1,20 @@
-# 社媒内容分析 · Viral Content Skill
+# Viral Content Skill · 让 AI 读取社媒链接
 
-[English](README.en.md)
+发一条公开作品链接给 AI，它会通过**工具怪 API 中转站**读取这条作品的数据。你可以问作者是谁、发了什么、互动有多少。想看评论或口播时，它会查询相应接口，再根据取回的原文分析。只发链接即可，支持带链接的分享口令。
 
-把一段口播稿、一组评论或几条作品的数据交给 AI，让它帮你做编辑判断。它可以指出一段口播从哪句话切入主题，从评论里找出读者反复问的问题，也可以比较同一作者的几条作品，为下一条视频挑选题。直接贴材料就能用，无需工具怪账号。
+## 发一条链接试试
 
-## 试一组评论
+装好 Skill 后，给 AI 发这句话：
 
-假设你在运营一个保温杯账号。把下面五条**虚构评论**一起发给装好这个 Skill 的 AI。
+> 帮我看一下 https://www.bilibili.com/video/BV1Bz1Yz9EgC 。这是什么视频，谁发的，有多少播放和评论？
 
-> 用 viral-content-skill 看看大家最关心哪两件事。每项保留一句原话，再给我一个能拍出来的选题。
->
-> 1. 横放在通勤包里会漏吗？
-> 2. 我每天背电脑，最怕杯子在包里漏水。
-> 3. 装满以后倒过来会滴水吗？
-> 4. 杯盖的胶圈能拆下来洗吗？
-> 5. 装过拿铁，盖子里面怎么洗？
+2026 年 12 月 11 日查询这条链接时，B 站返回的标题是《当领域展开变成跨维度会怎么样？》，UP 主是 **梳余-SlYc**，播放量 **1,399,711**，评论数 **1,076**。换成其他公开 B 站作品或 X 帖子，就会查询你给的那一条。两类作品的详情可以免 Key 查询，服务有频率限制，互动数随时间变化。
 
-**一份示例回答**
+也可以问「这条作品评论区最常见的问题是什么？」这时 Skill 会尝试读取**评论原文**。如果该平台只返回评论数，会说明还缺哪些数据。[各类数据的接入说明](references/api-and-mcp.md)
 
-- **放进包里会不会漏（3 条）。** 原话是「横放在通勤包里会漏吗？」可以拍《杯子装满水横放半小时，下面的纸巾会湿吗？》。镜头拍到测试结果，再下结论。
-- **杯盖好不好洗（2 条）。** 原话是「杯盖的胶圈能拆下来洗吗？」可以拍《喝完拿铁，拆开杯盖看看哪里留了奶渍》。读者想看到盖子里面，拍摄时给密封圈一个近景。
+## 安装到 AI 助手
 
-也可以换一段自己的口播稿，让 AI 标出第一句具体信息出现在哪里，并为同一主题写两个开头。做海外内容时，告诉它目标地区和受众，就能在保留原意的基础上调整措辞和例子。[分析方法](references/viral-breakdown-framework.md)
-
-## 安装
-
-按你使用的客户端选一条命令。安装后开启新会话，把上面的评论发给 AI 即可。
+选用自己客户端对应的命令，安装后开启新会话。取数脚本需要 Node.js 18.12 或更高版本，无需安装 npm 依赖。
 
 ```sh
 # Codex
@@ -35,26 +24,24 @@ git clone https://github.com/Talen-Labs/viral-content-skill.git ~/.codex/skills/
 git clone https://github.com/Talen-Labs/viral-content-skill.git ~/.claude/skills/viral-content-skill
 ```
 
-## 手头只有链接时
+## 用自己的链接取数
 
-仓库附带两个脚本，需要 Node.js 18.12 或更高版本。在仓库目录下运行，无需安装 npm 依赖。
-
-**识别链接格式。** 比如从整段分享文字里提取一个 TikTok 短链，查看它能用于哪些查询。这一步在本机完成，不读取帖子内容。
+在仓库目录运行以下命令，可以直接看到接口返回的 JSON。普通作品默认查详情，能识别的作者主页默认查账号资料。要取评论或字幕，用 `--want comments` 或 `--want transcript` 指定。
 
 ```sh
-node scripts/check-link.mjs "分享给你这条视频 https://vt.tiktok.com/ZSsEA3HA7/"
+node scripts/read-link.mjs 'https://www.bilibili.com/video/BV1Bz1Yz9EgC'
+node scripts/read-link.mjs 'https://x.com/jack/status/20'
 ```
 
-**查看实时接口的返回格式。** 下面的命令联网查询一条固定的抖音样例作品，返回标题、作者和互动数据。无需密钥，`--max-cny 0` 将单次费用上限设为零。
+**抖音、小红书、微信视频号。** 支持的作品可按平台报价查询。例如下面是工具怪自己发布的一条抖音视频，实测取回了作品编号、文案、作者、发布时间和互动统计。当时详情报价为每次 0.01 元。不同数据分别报价，部分短链接需要换成完整作品网址。
 
 ```sh
-node scripts/cli.mjs run douyin-demo --inputs '{}' --max-cny 0 --wait
+# 先把平台 Key 配到本机环境变量 TALEN_API_KEY。在仓库目录运行
+node scripts/read-link.mjs 'https://www.douyin.com/video/7705051067092853233' --max-cny 0.01
 ```
 
-要查询自己的公开链接，可先检查对应工具是否支持所需数据、是否收费。CLI 和 MCP 都能接入。各平台可提供的评论、字幕和互动指标不同。[数据接入说明](references/api-and-mcp.md) · [MCP 客户端配置](examples/mcp-configs/)
+`--max-cny` 是这一次查询愿意支付的最高人民币金额，默认是 0。脚本先查接口是否开放、价格多少，超出限价就停。固定演示只用于查看返回格式。普通 TikTok 作品当前没有开放的通用详情接口，脚本会说明原因。[API 工作台与密钥](https://api.talenlabs.com/api-hub/console/token) · [MCP 接入](https://api.talenlabs.com/api-hub/agent)
 
-## 维护与数据服务
+## 维护与服务
 
-本项目由 **工具怪 Talen** 维护。[个人服务主页](https://jjr.youbanghulian.com.cn/)
-
-工具怪 API 提供可选的公开社媒数据查询，服务网址为 [api.talenlabs.com](https://api.talenlabs.com/api-hub/)。直接分析你贴的材料不会调用该服务。仓库代码和文档采用 [MIT 许可证](LICENSE)。
+**工具怪 Talen** 维护本项目，并通过工具怪 API 提供数据服务。已有口播稿或评论也可以直接交给 AI 分析。[数据服务](https://api.talenlabs.com/api-hub/) · [个人服务主页](https://jjr.youbanghulian.com.cn/) · [English](README.en.md) · [MIT 许可证](LICENSE)

@@ -1,31 +1,20 @@
-# Viral Content Skill
+# Viral Content Skill · Read social posts from a link
 
-[中文说明](README.md)
+Send your AI assistant a public post URL or a share message containing one. The skill uses the **Talen API gateway** to retrieve the linked post. Ask who published it, what it says, or how much engagement it received. If you ask about individual comments or the spoken script, the skill requests those separately and bases its analysis on the text it receives.
 
-Give your AI assistant a script, a set of comments, or metrics from a few posts. It can identify where a script gets to the point, find recurring questions in a comment thread, or compare posts from the same creator to suggest what to cover next. You can use your own material without a Talen account.
+## Try a link
 
-## Try it with five comments
+With the skill installed, send this to your assistant:
 
-Imagine you manage a social account for a travel mug. Send these **fictional comments** to your assistant with the skill installed.
+> Look up https://www.bilibili.com/video/BV1Bz1Yz9EgC . What is the title, who posted it, and how many views and comments does it have?
 
-> Use viral-content-skill to find the two main concerns. Quote one reader for each and suggest a video I could film.
->
-> 1. Will it leak if I lay it on its side in my work bag?
-> 2. I carry a laptop. A leak in my bag is my biggest worry.
-> 3. Does it drip if I fill it up and turn it upside down?
-> 4. Can I take the seal out of the lid to wash it?
-> 5. How do you clean the inside of the lid after a latte?
+On December 11, 2026, this lookup returned the title *当领域展开变成跨维度会怎么样？*, creator **梳余-SlYc**, **1,399,711 views**, and **1,076 comments**. Replace the URL with another public Bilibili video or X post to look up that item. These two detail queries are free and rate-limited. Engagement figures change over time.
 
-**Example response**
+You can also ask, “What questions keep coming up in the comments?” That requires the text of individual comments. If the source only returns a count, the skill explains which information is missing. [Data access guide in Chinese](references/api-and-mcp.md)
 
-- **Leaks in a bag (3 comments).** One reader asked, “Will it leak if I lay it on its side in my work bag?” Film a full mug lying on a paper towel for half an hour. Uncover the towel on camera and let the result answer the question.
-- **Cleaning the lid (2 comments).** One reader asked, “Can I take the seal out of the lid to wash it?” Take the lid apart after a latte and show where milk collects. Include a close-up of the seal.
+## Install in your assistant
 
-You can also supply a script and ask which line first gives the viewer something specific, then request two alternative openings. To adapt a script for another market, name the audience and region so the assistant can adjust phrasing and examples. [Analysis guide in Chinese](references/viral-breakdown-framework.md)
-
-## Install
-
-Run the command for your client, start a new session, and send the example above.
+Run the command for your client and start a new session. The scripts require Node.js 18.12 or later and have no npm dependencies.
 
 ```sh
 # Codex
@@ -35,26 +24,24 @@ git clone https://github.com/Talen-Labs/viral-content-skill.git ~/.codex/skills/
 git clone https://github.com/Talen-Labs/viral-content-skill.git ~/.claude/skills/viral-content-skill
 ```
 
-## When you only have a link
+## Use your own links
 
-The repository includes two Node.js scripts. Run them from the repository directory with Node.js 18.12 or later. No npm dependencies are required.
-
-**Check a link locally.** This extracts a TikTok short link from a share message and lists the queries associated with that link format. It does not retrieve the post.
+From the repository directory, run either command to see the gateway's JSON response. A post URL defaults to post details. A recognized creator profile defaults to account details. Use `--want comments` or `--want transcript` to request those data.
 
 ```sh
-node scripts/check-link.mjs "Here's the video https://vt.tiktok.com/ZSsEA3HA7/"
+node scripts/read-link.mjs 'https://www.bilibili.com/video/BV1Bz1Yz9EgC'
+node scripts/read-link.mjs 'https://x.com/jack/status/20'
 ```
 
-**See what a live response looks like.** This network request retrieves the title, author, and engagement metrics for a fixed public Douyin example. No key is required. The flag `--max-cny 0` caps the charge at zero.
+**Douyin, Xiaohongshu, and WeChat Channels.** Supported posts can be queried at the gateway's quoted price. The following link points to a video published by the maintainer. The lookup returned its ID, caption, author, publication time, and engagement statistics. The quoted price for post details was CNY 0.01. Other operations have their own prices. Some short links require the full post URL.
 
 ```sh
-node scripts/cli.mjs run douyin-demo --inputs '{}' --max-cny 0 --wait
+# Configure TALEN_API_KEY in your local environment first, then run from the repository directory
+node scripts/read-link.mjs 'https://www.douyin.com/video/7705051067092853233' --max-cny 0.01
 ```
 
-For your own public links, check the tool's availability and price first. You can use the CLI or MCP. The comments, transcripts, and metrics available depend on the source platform. [Data access guide in Chinese](references/api-and-mcp.md) · [MCP client configurations](examples/mcp-configs/)
+`--max-cny` caps the price of one lookup in Chinese yuan and defaults to zero. The script checks availability and price before running a query and stops if it exceeds your cap. Fixed demos illustrate the response format. General TikTok post detail retrieval is currently unavailable, which the script reports when you supply such a link. [API keys and console](https://api.talenlabs.com/api-hub/console/token) · [MCP setup](https://api.talenlabs.com/api-hub/agent)
 
-## Maintainer and data service
+## Maintainer and service
 
-**工具怪 Talen** maintains this project. [Maintainer’s website](https://jjr.youbanghulian.com.cn/)
-
-The optional Talen API supplies public social media data at [api.talenlabs.com](https://api.talenlabs.com/api-hub/). Analyzing text you supply does not call this service. The repository's code and documentation are available under the [MIT License](LICENSE).
+**工具怪 Talen** maintains this project and operates its data gateway. If you already have a transcript or comments, you can also supply the text to your assistant directly. [Data service](https://api.talenlabs.com/api-hub/) · [Maintainer’s website](https://jjr.youbanghulian.com.cn/) · [中文说明](README.md) · [MIT License](LICENSE)
