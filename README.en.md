@@ -1,6 +1,6 @@
 # Viral Content Skill · Read social posts from a link
 
-Send your AI assistant a public post URL or a share message containing one. The skill uses the **Talen API gateway** to retrieve the linked post. Ask who published it, what it says, or how much engagement it received. If you ask about individual comments or the spoken script, the skill requests those separately and bases its analysis on the text it receives.
+**No API key or account required** to look up public Bilibili videos and X posts. Send your AI assistant a link or a share message containing one to see the author, post details, and available engagement figures. The assistant can also retrieve comments or transcripts where supported. Some queries require an API key.
 
 ## Try a link
 
@@ -8,7 +8,7 @@ With the skill installed, send this to your assistant:
 
 > Look up https://www.bilibili.com/video/BV1Bz1Yz9EgC . What is the title, who posted it, and how many views and comments does it have?
 
-On December 11, 2026, this lookup returned the title *当领域展开变成跨维度会怎么样？*, creator **梳余-SlYc**, **1,399,711 views**, and **1,076 comments**. Replace the URL with another public Bilibili video or X post to look up that item. These two detail queries are free and rate-limited. Engagement figures change over time.
+On December 11, 2026, this lookup returned the title *当领域展开变成跨维度会怎么样？*, creator **梳余-SlYc**, **1,399,711 views**, and **1,076 comments**. Replace the URL with another public Bilibili video or X post to look up that item. Anonymous lookups are rate-limited. Engagement figures change over time.
 
 You can also ask, “What questions keep coming up in the comments?” That requires the text of individual comments. If the source only returns a count, the skill explains which information is missing. [Data access guide in Chinese](references/api-and-mcp.md)
 
