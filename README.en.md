@@ -33,7 +33,7 @@ node scripts/read-link.mjs 'https://www.bilibili.com/video/BV1Bz1Yz9EgC'
 node scripts/read-link.mjs 'https://x.com/jack/status/20'
 ```
 
-**Douyin, Xiaohongshu, and WeChat Channels.** Supported posts can be queried at the gateway's quoted price. The following link points to a video published by the maintainer. The lookup returned its ID, caption, author, publication time, and engagement statistics. The quoted price for post details was CNY 0.01. Other operations have their own prices. Some short links require the full post URL.
+**Douyin, Xiaohongshu, and WeChat Channels.** Supported posts can be queried at the gateway's quoted price. The following link points to a video published by the maintainer. The lookup returned its ID, caption, author, publication time, and engagement statistics. The quoted price for post details was CNY 0.01. A separate comment lookup on the same URL returned one comment with its text, like count, and publication time. Other operations have their own prices. Some short links require the full post URL.
 
 ```sh
 # Configure TALEN_API_KEY in your local environment first, then run from the repository directory
