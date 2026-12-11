@@ -1,70 +1,46 @@
-# 实时数据接入与零代码入口说明（API / MCP / 飞书捷径）
+# 公开内容的数据接入
 
-本 Skill 的文本分析、脚本拆解和链接格式检测完全免费且可离线运行。若需要让 Agent 根据链接自动获取实时公开作品数据、评论、口播文案或作者列表，可选用以下任意一种官方接入方式。
+维护者为工具怪 Talen。[官方数据服务](https://api.talenlabs.com/api-hub/)
 
----
+用户已经给出文案、评论或账号数据时，直接分析即可。需要读取指定公开链接、查看样例或配置自动化时，再查对应章节。
 
-## 1. 先跑通两个零成本免费样例（无需 API Key）
+## 查看两个固定样例
 
-服务根地址：`https://api.talenlabs.com/api-hub`
+以下命令可匿名运行，最高单价均为 0 元。抖音样例返回固定作品，TikTok 样例返回指定的 `@tiktok` 主页。其他作品和账号的适用范围及价格可用 `inspect` 检查。
 
 ```bash
-# 示例 1：查询固定公开抖音作品样例（0 元）
 node scripts/cli.mjs run douyin-demo --inputs '{}' --max-cny 0 --wait
-
-# 示例 2：查询 TikTok 公开主页基础样例（0 元）
 node scripts/cli.mjs run -p social -e /user-profile -i '{"url":"https://www.tiktok.com/@tiktok"}' --max-cny 0
 ```
 
-也支持无密钥检索工具目录与检查参数格式：
+## 根据链接选择工具
+
+检索工具目录和查看输入要求都支持匿名调用。
 
 ```bash
-# 搜索可用工具
-node scripts/cli.mjs discover -q "抖音 小红书 TikTok 评论" -l 10
-
-# 查看单个工具说明与入参字段
+node scripts/cli.mjs discover -q "评论" -l 3
 node scripts/cli.mjs inspect post-comments --url "https://www.tiktok.com/@tiktok/video/7339393672959757570"
 ```
 
----
-
-## 2. 按分享链接快速匹配常用工具
-
-| 使用目标 | 工具标识 / 路径 | 支持常见链接说明 |
+| 用户需要的数据 | 工具标识 | 输入与范围 |
 |---|---|---|
-| 作品详情与互动数据 | `post-detail` | 单条公开作品/笔记/视频链接（抖音、TikTok、小红书、B站、X 等） |
-| 作品公开一级评论 | `post-comments` | 单条公开视频/笔记/文章链接，支持 `--order popular|latest` 与 `--count 1-50` |
-| 视频号多条评论 | `post-comments-plus` | 微信视频号作品分享链接（最多 50 条） |
-| 博主主页与粉丝数据 | `user-profile` | 公开主页链接或从作品链接识别作者 |
-| 口播文案与字幕提取 | `short-video-transcript` | 带公开字幕或短时长人声视频链接 |
+| 作品信息与互动数 | `post-detail` | 单条公开作品、笔记或视频链接 |
+| 作品一级评论 | `post-comments` | 公开作品链接，可用 `--order popular` 或 `--order latest` 排序，`--count` 可填 1–50 |
+| 视频号作品评论 | `post-comments-plus` | 微信视频号作品分享链接，最多 50 条 |
+| 博主主页与粉丝数 | `user-profile` | 公开主页链接或可识别作者的作品链接 |
+| 口播文案与字幕 | `short-video-transcript` | 有公开字幕或支持转写的视频链接 |
 
-> 执行付费工具前，务必先用 `inspect` 查看实时开放状态（`status`）与单次价格（`price`）。按次调用建议加 `--max-cny <金额上限>` 控制单次最高扣费；相同请求重试时复用同一 `idempotency_key` 防止重复计费。
+执行前以 `inspect` 返回的开放状态、参数和价格为准。`run` 支持用 `--max-cny` 限制单次最高金额。同一次调用需要重试时，请保持原参数和限价，并通过 `--idempotency-key` 传入原幂等键，避免重复计费。首次调用未指定幂等键时，CLI 会生成一个，并在标准错误输出的「请求编号」后打印它。服务响应中的 `request_id` 用于追踪请求。若已有 `runId`，可用 `node scripts/cli.mjs status <runId>` 查询进度。
 
----
+## 在 Agent 或脚本中使用
 
-## 3. 配置客户密钥与 MCP
+CLI 从环境变量 `TALEN_API_KEY` 读取客户密钥。需要密钥时可在[客户工作台](https://api.talenlabs.com/api-hub/console/token)获取，并保存在本机环境或客户端的密钥配置中。
 
-- 获取客户密钥（`TALEN_API_KEY`）：前往 [工具怪 API 客户工作台](https://api.talenlabs.com/api-hub/console/token)
-- 配置环境变量：
-  ```bash
-  export TALEN_API_KEY="你的客户密钥"
-  ```
-- **远程 Streamable HTTP MCP**（推荐支持远程 MCP 的客户端使用）：
-  - URL：`https://api.talenlabs.com/api-hub/mcp`
-  - 请求头：`Authorization: Bearer <你的客户 API Key>`
-- **本地 stdio MCP**（通过随包 CLI 启动）：
-  - 命令：`node`
-  - 参数：`["<仓库目录>/scripts/cli.mjs", "mcp"]`
-  - 环境变量：`TALEN_API_KEY`
+- 使用远程 MCP 的客户端选择 Streamable HTTP。服务地址为 `https://api.talenlabs.com/api-hub/mcp`。调用付费工具时，认证头为 `Authorization: Bearer <客户 API Key>`。
+- 使用本地 stdio 的客户端以 `node` 启动进程，参数依次为 `<仓库绝对路径>/scripts/cli.mjs` 和 `mcp`。本地 MCP 连接需要把 `TALEN_API_KEY` 传给该进程。
 
-具体客户端配置文件可直接复制 `examples/mcp-configs/` 下的模板。
+仓库提供了 [MCP 客户端配置示例](../examples/mcp-configs/)。
 
----
+## 在飞书多维表格中批量处理
 
-## 4. 不写代码？用飞书多维表格直接出结果
-
-如果你的日常工作场景是在表格里批量贴几十条链接、直接回填作品数据、评论明细、口播文案或达人报价，不需要配开发环境或写脚本：
-
-- 打开 **[支持平台与链接自查页](https://api.talenlabs.com/check)**：
-  - 粘贴任意链接即可自查格式；
-  - 按「平台」（抖音 / TK / 小红书 / 微信视频号 / 微信公众号 / B站 / 快手 / 微博 / YouTube / X）或「功能」（拿作品 / 拿评论 / 拿数据 / 提取文案 / 文本助手）筛选可用飞书字段捷径并查看实测表格效果。
+用户在飞书表格中批量处理链接时，可以在[字段捷径自查页](https://api.talenlabs.com/check)按平台和功能查找对应捷径。该页说明支持的链接格式，并展示表格中的结果。
