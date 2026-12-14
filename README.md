@@ -2,6 +2,16 @@
 
 **免 Key，无需注册账号**，即可查询 B 站公开视频和 X 公开帖子的详情。把作品链接或带链接的分享口令发给 AI，就能查看作者、作品内容和公开的互动数据。需要评论或口播时，AI 会按平台支持情况读取原文，部分查询需要 API Key。
 
+## 在浏览器里处理作品链接
+
+只想处理一条作品时，可以直接用 [TalenLabs 创作者工具](https://api.talenlabs.com/api-hub/creator-tools)，无需安装 Skill。
+
+- **要口播原文**　打开[视频转文字](https://api.talenlabs.com/api-hub/video-to-text)，粘贴抖音或小红书视频链接，提取口播后可复制或下载 TXT。B 站视频可读取已有的公开字幕。
+- **要评论原话**　用[评论导出到 Excel](https://api.talenlabs.com/api-hub/comment-export)整理公开一级文字评论。只想看评论数、播放量等指标，可查[单条作品数据](https://api.talenlabs.com/api-hub/post-data)。
+- **要找下一条选题**　按行业查[抖音低粉爆款](https://api.talenlabs.com/api-hub/douyin-hits)，再用[作者作品查询](https://api.talenlabs.com/api-hub/creator-posts)查看同一账号近期还发了什么。
+
+各页面列出支持的平台、试用范围和所需点数。
+
 ## 发一条链接试试
 
 装好 Skill 后，给 AI 发这句话：

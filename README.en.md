@@ -2,6 +2,16 @@
 
 **No API key or account required** to look up public Bilibili videos and X posts. Send your AI assistant a link or a share message containing one to see the author, post details, and available engagement figures. The assistant can also retrieve comments or transcripts where supported. Some queries require an API key.
 
+## Use the web tools
+
+For a single link, open the [TalenLabs creator tools](https://api.talenlabs.com/api-hub/creator-tools) in your browser. You can skip the skill installation.
+
+- [Transcribe speech](https://api.talenlabs.com/api-hub/video-to-text) from a Douyin or Xiaohongshu video, or read existing public subtitles on Bilibili. Copy the text or save it as a TXT file.
+- [Export public top-level comments to Excel](https://api.talenlabs.com/api-hub/comment-export) to read what viewers wrote. For counts, use [post metrics](https://api.talenlabs.com/api-hub/post-data).
+- [Find popular Douyin videos from smaller accounts](https://api.talenlabs.com/api-hub/douyin-hits) by topic, then [check the creator’s recent posts](https://api.talenlabs.com/api-hub/creator-posts) for other examples.
+
+Each tool lists supported platforms, sign-in requirements and usage costs.
+
 ## Try a link
 
 With the skill installed, send this to your assistant:
