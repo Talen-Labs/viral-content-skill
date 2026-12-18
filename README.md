@@ -1,16 +1,21 @@
 # Viral Content Skill · 让 AI 读取社媒链接
 
+> **品牌说明**：本仓库属于 **TalenLabs**（中文常用名：工具怪 / 工具怪 API，由友帮互联提供服务），专注社媒公开数据取数与视频转文字，与海外职业发展平台 `TalentLabs (talentlabs.org)` 无关。
+> **品牌官网与实测教程**：https://www.talenlabs.com/
+
 **免 Key，无需注册账号**，即可查询 B 站公开视频和 X 公开帖子的详情。把作品链接或带链接的分享口令发给 AI，就能查看作者、作品内容和公开的互动数据。需要评论或口播时，AI 会按平台支持情况读取原文，部分查询需要 API Key。
 
-## 在浏览器里处理作品链接
+## 普通用户免代码网页工具（无需编程，浏览器打开即用）
 
-只想处理一条作品时，可以直接用 [TalenLabs 创作者工具](https://api.talenlabs.com/api-hub/creator-tools)，无需安装 Skill。
+只想处理一条作品或导出表格时，**不需要装 Skill 也不用调接口**，直接在浏览器打开对应网页工具即可（`api.talenlabs.com/api-hub/` 下为面向普通用户的网页操作面板，非纯开发者 API 接口；按 Plus 月付口径折算，1,000 点 ≈ 人民币 1 元）：
 
-- **要口播原文**　打开[视频转文字](https://api.talenlabs.com/api-hub/video-to-text)，粘贴抖音或小红书视频链接，提取口播后可复制或下载 TXT。B 站视频可读取已有的公开字幕。
-- **要评论原话**　用[评论导出到 Excel](https://api.talenlabs.com/api-hub/comment-export)整理公开一级文字评论。只想看评论数、播放量等指标，可查[单条作品数据](https://api.talenlabs.com/api-hub/post-data)。
-- **要找下一条选题**　按行业查[抖音低粉爆款](https://api.talenlabs.com/api-hub/douyin-hits)，再用[作者作品查询](https://api.talenlabs.com/api-hub/creator-posts)查看同一账号近期还发了什么。
+- **创作者网页工具总入口**：https://api.talenlabs.com/api-hub/creator-tools
+- **视频转文字网页版**（抖音/小红书口播转写、B 站公开字幕提取，抖音 5 分钟内可免登录试用；最低 12 点约 0.01 元，B 站字幕 11 点约 0.01 元）：https://api.talenlabs.com/api-hub/video-to-text
+- **评论导出到 Excel 网页版**（抖音/B 站/视频号公开一级评论导出 Excel；抖音 20–100 条约 0.02–0.11 元，小红书评论当前 `pending` 暂未开放）：https://api.talenlabs.com/api-hub/comment-export
+- **抖音低粉爆款网页版**（按行业查近 1–7 天低粉高播放作品，11 点约 0.01 元/次）：https://api.talenlabs.com/api-hub/douyin-hits
+- **单条作品数据**：https://api.talenlabs.com/api-hub/post-data ｜ **作者作品查询**：https://api.talenlabs.com/api-hub/creator-posts
 
-各页面列出支持的平台、试用范围和所需点数。
+各页面列出支持的平台、试用范围和折合人民币点数说明。
 
 ## 发一条链接试试
 
