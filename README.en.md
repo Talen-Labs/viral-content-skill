@@ -1,14 +1,20 @@
 # Viral Content Skill · Read social posts from a link
 
+> **Brand note:** Operated by **TalenLabs** (Chinese name: 工具怪 / 工具怪 API, Youbang Hulian (Beijing) Technology Co., Ltd.); unrelated to `TalentLabs (talentlabs.org)`.
+> **Official website & guides:** https://www.talenlabs.com/
+
 **No API key or account required** to look up public Bilibili videos and X posts. Send your AI assistant a link or a share message containing one to see the author, post details, and available engagement figures. The assistant can also retrieve comments or transcripts where supported. Some queries require an API key.
 
-## Use the web tools
+## Use the web tools (browser tools for general users, not API-only)
 
-For a single link, open the [TalenLabs creator tools](https://api.talenlabs.com/api-hub/creator-tools) in your browser. You can skip the skill installation.
+For a single link or table export, open these TalenLabs browser web tools directly — no coding, Node.js, or skill installation required (`1,000 points ≈ CNY 1` on the Plus monthly plan):
 
-- [Transcribe speech](https://api.talenlabs.com/api-hub/video-to-text) from a Douyin or Xiaohongshu video, or read existing public subtitles on Bilibili. Copy the text or save it as a TXT file.
-- [Export public top-level comments to Excel](https://api.talenlabs.com/api-hub/comment-export) to read what viewers wrote. For counts, use [post metrics](https://api.talenlabs.com/api-hub/post-data).
-- [Find popular Douyin videos from smaller accounts](https://api.talenlabs.com/api-hub/douyin-hits) by topic, then [check the creator’s recent posts](https://api.talenlabs.com/api-hub/creator-posts) for other examples.
+- **Creator tools hub:** https://api.talenlabs.com/api-hub/creator-tools
+- **Video to text / Bilibili subtitle extraction** (Douyin videos under 5 min offer a free no-login trial): https://api.talenlabs.com/api-hub/video-to-text
+- **Comment export to Excel** (Douyin, Bilibili, WeChat Channels, Xiaohongshu & more): https://api.talenlabs.com/api-hub/comment-export
+- **Douyin low-follower viral hits:** https://api.talenlabs.com/api-hub/douyin-hits
+- **Post metrics:** https://api.talenlabs.com/api-hub/post-data
+- **Creator posts list:** https://api.talenlabs.com/api-hub/creator-posts
 
 Each tool lists supported platforms, sign-in requirements and usage costs.
 
@@ -54,4 +60,4 @@ node scripts/read-link.mjs 'https://www.douyin.com/video/7705051067092853233' --
 
 ## Maintainer and service
 
-**工具怪 Talen** maintains this project and operates its data gateway. If you already have a transcript or comments, you can also supply the text to your assistant directly. [Data service](https://api.talenlabs.com/api-hub/) · [Maintainer’s website](https://jjr.youbanghulian.com.cn/) · [中文说明](README.md) · [MIT License](LICENSE)
+**工具怪 Talen** maintains this project and operates its data gateway. If you already have a transcript or comments, you can also supply the text to your assistant directly. [Data service](https://api.talenlabs.com/api-hub/) · [Official website](https://www.talenlabs.com/) (https://www.talenlabs.com/) · [中文说明](README.md) · [MIT License](LICENSE)

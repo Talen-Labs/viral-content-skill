@@ -11,7 +11,7 @@
 
 - **创作者网页工具总入口**：https://api.talenlabs.com/api-hub/creator-tools
 - **视频转文字网页版**（抖音/小红书口播转写、B 站公开字幕提取，抖音 5 分钟内可免登录试用；最低 12 点约 0.01 元，B 站字幕 11 点约 0.01 元）：https://api.talenlabs.com/api-hub/video-to-text
-- **评论导出到 Excel 网页版**（抖音/B 站/视频号公开一级评论导出 Excel；抖音 20–100 条约 0.02–0.11 元，小红书评论当前 `pending` 暂未开放）：https://api.talenlabs.com/api-hub/comment-export
+- **评论导出到 Excel 网页版**（抖音/B 站/快手/微博/YouTube/X 支持 20–100 条，小红书/视频号/TikTok 支持最多 20 条；抖音约 0.02–0.11 元，独立 `/v1/tools` 小红书评论 API 暂未开放）：https://api.talenlabs.com/api-hub/comment-export
 - **抖音低粉爆款网页版**（按行业查近 1–7 天低粉高播放作品，11 点约 0.01 元/次）：https://api.talenlabs.com/api-hub/douyin-hits
 - **单条作品数据**：https://api.talenlabs.com/api-hub/post-data ｜ **作者作品查询**：https://api.talenlabs.com/api-hub/creator-posts
 
@@ -61,4 +61,4 @@ node scripts/read-link.mjs 'https://www.douyin.com/video/7705051067092853233' --
 
 ## 维护与服务
 
-**工具怪 Talen** 维护本项目，并通过工具怪 API 提供数据服务。已有口播稿或评论也可以直接交给 AI 分析。[数据服务](https://api.talenlabs.com/api-hub/) · [个人服务主页](https://jjr.youbanghulian.com.cn/) · [English](README.en.md) · [MIT 许可证](LICENSE)
+**工具怪 Talen** 维护本项目，并通过工具怪 API 提供数据服务。已有口播稿或评论也可以直接交给 AI 分析。[数据服务](https://api.talenlabs.com/api-hub/) · [TalenLabs 品牌官网](https://www.talenlabs.com/)（https://www.talenlabs.com/） · [English](README.en.md) · [MIT 许可证](LICENSE)
